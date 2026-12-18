@@ -1,0 +1,15 @@
+ARCH      = sm_60
+HOST_COMP = mpixlC
+NVCC      = nvcc -ccbin $(HOST_COMP) -arch=$(ARCH)
+NVCCFLAGS = -O2 -std=c++11
+MPI_LIBS  = -L/opt/ibm/spectrum_mpi/lib -lmpiprofilesupport -lmpi_ibm
+
+all: mpi_cuda 
+
+mpi_cuda: mpi_cuda.cu
+        $(NVCC) $(NVCCFLAGS) -o $@ $< $(MPI_LIBS)
+
+clean:
+        rm -f mpi_cuda
+
+.PHONY: all clean
