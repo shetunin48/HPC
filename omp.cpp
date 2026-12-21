@@ -196,10 +196,7 @@ private:
     }
 
     double analytical(double x, double y, double z, double t) const {
-        return std::sin(2.0 * PI / LX * x)
-            * std::sin(4.0 * PI / LY * y)
-            * std::sin(6.0 * PI / LZ * z)
-            * std::cos(AT * t);
+        return std::sin(2.0 * PI / LX * x) * std::sin(4.0 * PI / LY * y) * std::sin(6.0 * PI / LZ * z) * std::cos(AT * t);
     }
 
     std::pair<double, double> compute_error_grids(const BlockGrid& g, double t_phys) {
